@@ -1,6 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+ <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YPEMQ2EXX9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YPEMQ2EXX9');
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Insurance Needs Calculator — FIFOlife</title>
@@ -1217,12 +1226,31 @@
       source: lead.source,
       submitted_at: lead.submitted_at
     });
-    try {
-      await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: payload.toString() });
-    } catch(err) { console.error('Form error:', err); }
+try {
+  const response = await fetch('/', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: payload.toString()
+  });
 
-    document.getElementById('cb-form-content').style.display = 'none';
-    document.getElementById('cb-success').style.display = 'block';
+  if (!response.ok) {
+    throw new Error('Form submission failed');
+  }
+
+  // Track successful calculator lead in Google Analytics
+  if (typeof gtag === 'function') {
+    gtag('event', 'generate_lead', {
+      method: 'fifo_calculator'
+    });
+  }
+
+  document.getElementById('cb-form-content').style.display = 'none';
+  document.getElementById('cb-success').style.display = 'block';
+
+} catch(err) {
+  console.error('Form error:', err);
+  alert('Something went wrong submitting your details. Please try again.');
+}
   }
 
   // Make step tabs clickable if already visited
