@@ -744,8 +744,8 @@
   <input name="bot-field">
   <input name="first_name"> <input name="last_name">
   <input name="phone"> <input name="email"> <input name="call_time">
-  <input name="life_cover_recommended"> <input name="tpd_cover_recommended">
-  <input name="ip_monthly_recommended"> <input name="source"> <input name="submitted_at">
+  <input name="life_cover_guide"> <input name="tpd_cover_guide">
+  <input name="ip_monthly_guide"> <input name="source"> <input name="submitted_at">
 </form>
 
 <!-- NAV -->
@@ -762,9 +762,9 @@
 <div class="page-header">
   <div>
     <div class="header-eyebrow">Free Tool</div>
-    <h1>How Much Cover<br>Do You <em>Actually</em> Need?</h1>
+    <h1>How Much Cover<br>Might You <em>Need?</em></h1>
   </div>
-  <p class="header-sub">Answer a few questions about your income, debts, and family — we'll calculate your recommended Life, TPD, and Income Protection amounts instantly.</p>
+  <p class="header-sub">Answer a few questions about your income, debts and family to get a rough, general guide to the Life, TPD and Income Protection amounts worth thinking about. It's a starting point, not a recommendation.</p>
 </div>
 
 <!-- MAIN -->
@@ -784,7 +784,7 @@
     <!-- STEP 1: INCOME -->
     <div class="step-content active" id="step-1">
       <div class="step-heading">Your Income</div>
-      <p class="step-desc">We'll use this to calculate your income protection amount and life cover needs.</p>
+      <p class="step-desc">These figures are used to build your rough guide. Approximate numbers are fine.</p>
 
       <div class="field">
         <div class="field-label">
@@ -924,40 +924,51 @@
 
       <div class="step-nav">
         <button class="btn-back" onclick="goStep(2)">← Back</button>
-        <button class="btn-next" onclick="goStep(4)">Calculate My Cover →</button>
+        <button class="btn-next" onclick="goStep(4)">See My Rough Guide →</button>
       </div>
     </div>
 
     <!-- STEP 4: SUMMARY -->
     <div class="step-content" id="step-4">
-      <div class="step-heading">Your Coverage Summary</div>
-      <p class="step-desc">Based on your inputs, here's what we recommend. These are estimates — a specialist can fine-tune these for your exact situation.</p>
+      <div class="step-heading">Your Rough Guide</div>
+      <p class="step-desc">These ranges come from simple rules of thumb applied to the figures you entered. They are a general guide only, not a recommendation, and don't consider your existing cover, health, tax position, goals or whether any product suits you.</p>
 
       <div style="display:grid;gap:1rem;margin-bottom:1.5rem;">
 
         <div style="background:var(--steel);border-radius:3px;padding:1.2rem 1.5rem;border-left:3px solid var(--ore);">
-          <div style="font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--dust);margin-bottom:0.3rem;">Life Insurance Recommended</div>
+          <div style="font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--dust);margin-bottom:0.3rem;">Life Insurance — Rough Guide</div>
           <div style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:2.2rem;color:var(--ore);" id="s4-life">$0</div>
           <div style="font-size:0.75rem;color:var(--text-muted);margin-top:0.2rem;" id="s4-life-breakdown">—</div>
         </div>
 
         <div style="background:var(--steel);border-radius:3px;padding:1.2rem 1.5rem;border-left:3px solid #5B8FD4;">
-          <div style="font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--dust);margin-bottom:0.3rem;">TPD Cover Recommended</div>
+          <div style="font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--dust);margin-bottom:0.3rem;">TPD Cover — Rough Guide</div>
           <div style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:2.2rem;color:#5B8FD4;" id="s4-tpd">$0</div>
           <div style="font-size:0.75rem;color:var(--text-muted);margin-top:0.2rem;" id="s4-tpd-breakdown">—</div>
         </div>
 
         <div style="background:var(--steel);border-radius:3px;padding:1.2rem 1.5rem;border-left:3px solid #3DAA6E;">
-          <div style="font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--dust);margin-bottom:0.3rem;">Income Protection (Monthly Benefit)</div>
+          <div style="font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--dust);margin-bottom:0.3rem;">Income Protection — Rough Guide (Monthly)</div>
           <div style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:2.2rem;color:#3DAA6E;" id="s4-ip">$0/mo</div>
           <div style="font-size:0.75rem;color:var(--text-muted);margin-top:0.2rem;" id="s4-ip-breakdown">—</div>
         </div>
 
       </div>
 
+      <details style="background:var(--steel);border-radius:3px;padding:1rem 1.2rem;margin-bottom:1rem;font-size:0.8rem;color:var(--dust);line-height:1.6;">
+        <summary style="cursor:pointer;color:var(--white);font-weight:500;">How this guide is worked out</summary>
+        <ul style="margin:0.7rem 0 0 1.1rem;">
+          <li><strong>Life:</strong> total debts + household costs (less partner income) for the years of support you chose + education costs + half of up to 10 years' income, less your super balance.</li>
+          <li><strong>TPD:</strong> total debts + the same family support amount + 60% of up to 15 years' income, less your super balance.</li>
+          <li><strong>Income protection:</strong> 60%–70% of your gross income (base plus allowances), shown monthly. Most policies cap benefits at around 70% of income.</li>
+          <li>Life and TPD are shown as a range of 20% either side of the rule-of-thumb figure, rounded to the nearest $25,000.</li>
+          <li>The guide ignores existing cover (including cover in super), tax, inflation, investment returns, health and occupation. These can change the picture significantly.</li>
+        </ul>
+      </details>
+
       <div style="background:rgba(232,84,10,0.08);border:1px solid rgba(232,84,10,0.2);border-radius:3px;padding:1rem 1.2rem;margin-bottom:1.5rem;">
         <div style="font-size:0.78rem;color:var(--dust);line-height:1.5;">
-          ⚠️ These figures are indicative estimates only and do not constitute financial advice. Referrals are made to a licensed adviser (AFSL 439065). Refer to the relevant PDS and TMD before making any decision. An adviser can review your full situation in a free first consultation.
+          ⚠️ <strong>General information only.</strong> This calculator uses fixed assumptions and the figures you enter. It is not financial advice, does not take into account your objectives, financial situation or needs, and is not a recommendation to buy, change or cancel any insurance. Results are rounded ranges and actual cover needs can be very different. Consider the relevant PDS and TMD before making any decision, and speak to a licensed adviser if you want advice about your situation.
         </div>
       </div>
 
@@ -978,12 +989,12 @@
         <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="var(--dust)" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
       </div>
       <h4>Your Results</h4>
-      <p>Fill in your income details and we'll calculate your recommended cover amounts in real time.</p>
+      <p>Fill in your income details to see a rough guide to cover amounts, updated as you type.</p>
     </div>
 
     <div id="results-live" style="display:none;">
       <div class="results-header">
-        <h3>Live Estimate</h3>
+        <h3>Rough Guide</h3>
         <p>Updates as you fill in your details</p>
       </div>
 
@@ -1005,20 +1016,20 @@
         <div class="ip-result">
           <div class="ip-result-label">Income Protection</div>
           <div class="ip-result-val" id="r-ip">$—/month</div>
-          <div class="ip-result-sub">Up to 75% of your gross income</div>
+          <div class="ip-result-sub">Most policies pay up to around 70% of income</div>
         </div>
 
         <hr class="result-divider">
 
-        <div class="result-total-label">Total Life + TPD Cover</div>
+        <div class="result-total-label">Combined Life + TPD (guide)</div>
         <div class="result-total-amount" id="r-total">$—</div>
-        <p class="result-note">Estimated figures only. An adviser can tailor these to your exact situation in a free first consultation.</p>
+        <p class="result-note">Rounded ranges based on general rules of thumb. Not a recommendation.</p>
       </div>
 
       <!-- CALLBACK FORM -->
       <div class="callback-section" id="callback-section">
         <div class="callback-title">Get a Free Callback</div>
-        <p class="callback-desc">A FIFO insurance specialist will call you, walk through your results, and compare policies from multiple insurers.</p>
+        <p class="callback-desc">Want to talk it through? A licensed adviser can call you to discuss your situation. Free first consultation, no obligation.</p>
 
         <div id="cb-form-content">
           <div class="cb-row">
@@ -1113,6 +1124,20 @@
     return '$' + Math.round(n).toLocaleString('en-AU') + '/mo';
   }
 
+  // General-guide ranges: ±20%, rounded to the nearest $25k
+  function roundTo(n, step) { return Math.round(n / step) * step; }
+  function range(n) {
+    if (n <= 0) return '$—';
+    const lo = Math.max(0, roundTo(n * 0.8, 25000)), hi = Math.max(25000, roundTo(n * 1.2, 25000));
+    if (lo === 0) return 'Up to ' + fmt(hi);
+    return fmt(lo) + ' – ' + fmt(hi);
+  }
+  function rangeM(annualIncome) {
+    if (annualIncome <= 0) return '$—/month';
+    const lo = roundTo(annualIncome * 0.60 / 12, 100), hi = roundTo(annualIncome * 0.70 / 12, 100);
+    return fmt(lo) + ' – ' + fmt(hi) + '/mo';
+  }
+
   function calculate() {
     const baseSalary    = getVal('base-salary');
     const allowances    = getVal('allowances');
@@ -1139,8 +1164,8 @@
     // TPD: similar to life but you're still alive so need more for living costs
     const tpd = Math.max(0, totalDebt + familyNeeds + totalIncome * Math.min(yearsWork, 15) * 0.6 - superBal);
 
-    // Income protection: 75% of gross monthly income
-    const ipMonthly = totalIncome * 0.75 / 12;
+    // Income protection: guide range 60–70% of gross income (midpoint used for lead data)
+    const ipMonthly = totalIncome * 0.65 / 12;
 
     const total = life + tpd;
     const maxVal = Math.max(life, tpd, 1);
@@ -1150,10 +1175,10 @@
       document.getElementById('results-locked').style.display = 'none';
       document.getElementById('results-live').style.display = 'block';
 
-      document.getElementById('r-life').textContent = fmt(life);
-      document.getElementById('r-tpd').textContent = fmt(tpd);
-      document.getElementById('r-ip').textContent = fmtM(ipMonthly);
-      document.getElementById('r-total').textContent = fmt(total);
+      document.getElementById('r-life').textContent = range(life);
+      document.getElementById('r-tpd').textContent = range(tpd);
+      document.getElementById('r-ip').textContent = rangeM(totalIncome);
+      document.getElementById('r-total').textContent = range(total);
 
       document.getElementById('r-life-bar').style.width = Math.min(100, (life / maxVal) * 100) + '%';
       document.getElementById('r-tpd-bar').style.width = Math.min(100, (tpd / maxVal) * 100) + '%';
@@ -1165,17 +1190,17 @@
   function updateStep4() {
     const { life, tpd, ipMonthly, totalIncome, totalDebt, familyNeeds } = calculate();
 
-    document.getElementById('s4-life').textContent = fmt(life);
+    document.getElementById('s4-life').textContent = range(life);
     document.getElementById('s4-life-breakdown').textContent =
-      `Debts ${fmt(totalDebt)} + family support ${fmt(familyNeeds)} + income buffer, minus super`;
+      `Rule of thumb: debts ${fmt(totalDebt)} + family support ${fmt(familyNeeds)} + income buffer, less super`;
 
-    document.getElementById('s4-tpd').textContent = fmt(tpd);
+    document.getElementById('s4-tpd').textContent = range(tpd);
     document.getElementById('s4-tpd-breakdown').textContent =
-      `Covers debts + living costs if you can never return to work`;
+      `Rule of thumb: debts + living costs if you could never return to work, less super`;
 
-    document.getElementById('s4-ip').textContent = fmtM(ipMonthly);
+    document.getElementById('s4-ip').textContent = rangeM(totalIncome);
     document.getElementById('s4-ip-breakdown').textContent =
-      `75% of ${fmt(totalIncome)} gross annual income = ${fmtM(ipMonthly)}`;
+      `60%–70% of ${fmt(totalIncome)} gross annual income, shown monthly`;
   }
 
   function scrollToCallback() {
@@ -1204,9 +1229,9 @@
       phone,
       email,
       call_time: time,
-      life_cover_recommended: Math.round(life),
-      tpd_cover_recommended: Math.round(tpd),
-      ip_monthly_recommended: Math.round(ipMonthly),
+      life_cover_guide: range(life),
+      tpd_cover_guide: range(tpd),
+      ip_monthly_guide: rangeM(calculate().totalIncome),
       source: 'FIFOlife Calculator',
       submitted_at: new Date().toISOString()
     };
@@ -1219,9 +1244,9 @@
       phone: lead.phone,
       email: lead.email,
       call_time: lead.call_time,
-      life_cover_recommended: lead.life_cover_recommended,
-      tpd_cover_recommended: lead.tpd_cover_recommended,
-      ip_monthly_recommended: lead.ip_monthly_recommended,
+      life_cover_guide: lead.life_cover_guide,
+      tpd_cover_guide: lead.tpd_cover_guide,
+      ip_monthly_guide: lead.ip_monthly_guide,
       source: lead.source,
       submitted_at: lead.submitted_at
     });
